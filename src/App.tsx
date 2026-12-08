@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar, AssistantBubble } from './components/Navbar';
 import { Assistant } from './components/Assistant';
 import { Home } from './pages/Home';
@@ -8,18 +8,20 @@ import { Planner } from './pages/Planner';
 import { RoutePage } from './pages/RoutePage';
 import { Budget } from './pages/Budget';
 import { MyTrips } from './pages/MyTrips';
+import { Quiz } from './pages/Quiz';
 import { useState } from 'react';
 import { ScrollToTop } from './components/ScrollToTop';
 
 export default function App() {
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const { pathname } = useLocation();
 
   return (
     <BrowserRouter>
       <ScrollToTop />
       <div className="min-h-screen bg-cream">
         <Navbar />
-        <main>
+        <main key={pathname} className="animate-page-in">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/explore" element={<Explore />} />
@@ -28,6 +30,7 @@ export default function App() {
             <Route path="/route" element={<RoutePage />} />
             <Route path="/budget" element={<Budget />} />
             <Route path="/trips" element={<MyTrips />} />
+            <Route path="/quiz" element={<Quiz />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MapPin, Compass, Route, Heart, Menu, X, MessageCircleQuestion } from 'lucide-react';
+import { MapPin, Compass, Route, Heart, Menu, X, MessageCircleQuestion, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 
 const LINKS = [
@@ -8,6 +8,7 @@ const LINKS = [
   { to: '/explore', label: 'Explore', icon: Compass },
   { to: '/planner', label: 'AI Trip Planner', icon: Route },
   { to: '/route', label: 'Route Planner', icon: Compass },
+  { to: '/quiz', label: 'Personality Quiz', icon: Sparkles },
   { to: '/trips', label: 'My Trips', icon: Heart },
 ];
 

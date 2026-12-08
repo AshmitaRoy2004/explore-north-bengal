@@ -107,6 +107,7 @@ export interface SavedTrip {
   transport: string;
   interests: string[];
   perPerson: number;
+  notes?: string;
 }
 
 export interface Favorite {

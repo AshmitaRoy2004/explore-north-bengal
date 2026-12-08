@@ -5,6 +5,7 @@ import { DESTINATIONS, DISTRICTS } from '../data/destinations';
 import { CATEGORY_TAGS } from '../data/types';
 import type { CategoryTag } from '../data/types';
 import { DestinationCard } from '../components/DestinationCard';
+import { MapExplorer } from '../components/MapExplorer';
 
 interface LocationState {
   query?: string;
@@ -114,6 +115,21 @@ export function Explore() {
             </button>
           </div>
         )}
+
+        {/* Interactive map explorer */}
+        <section className="mb-12">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-xl">
+              <p className="eyebrow">Interactive map</p>
+              <h2 className="mt-2 font-display text-2xl font-bold text-charcoal sm:text-3xl">The North Bengal Explorer</h2>
+              <p className="mt-2 text-sm text-charcoal/65">
+                Real coordinates, real pins — from Darjeeling and Kalimpong down to Cooch Behar. Tap a marker to open a
+                destination preview card.
+              </p>
+            </div>
+          </div>
+          <MapExplorer />
+        </section>
 
         {/* Results */}
         {filtered.length === 0 ? (

@@ -35,6 +35,12 @@ export const deleteTrip = (id: string) => {
   return trips;
 };
 
+export const updateTripNotes = (id: string, notes: string) => {
+  const trips = getTrips().map((t) => (t.id === id ? { ...t, notes } : t));
+  write(TRIPS_KEY, trips);
+  return trips;
+};
+
 export const getFavorites = () => read<Favorite>(FAVS_KEY);
 export const toggleFavorite = (fav: Favorite) => {
   const favs = getFavorites();
