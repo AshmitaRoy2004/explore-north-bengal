@@ -3,34 +3,38 @@
 ## Product intent & audience
 
 - **Explore North Bengal — Smart Local Travel Planner**: interactive travel-planning web app for North Bengal — destination guides, AI trip planner, route mapping, budget calculators.
-- Audience: travelers planning trips to North Bengal (Darjeeling hills, Dooars, hidden gems, weekend getaways) looking for practical, budget-aware planning tools.
-- Target users likely Indian domestic tourists; content references districts, Dooars, seasons, sample expenses in Indian context.
+- Audience: travelers planning trips to North Bengal (Darjeeling hills, Dooars, hidden gems, weekend getaways); likely Indian domestic tourists; content uses Indian context (districts, seasons, INR sample expenses).
+- Positioning goal: feel like a premium travel-tech startup, not a generic template.
 
 ## Brand personality & voice
 
-- Honest and transparent: the "AI" planner is a labelled rules engine, never claims a live AI connection; unverified figures are labelled "sample estimate"; demo weather is explicitly marked "demo / not live data".
-- Practical, encouraging, locally knowledgeable — the Travel Assistant answers only from the destination database.
+- Honest and transparent: "AI" planner is a labelled rules engine; unverified figures labelled "sample estimate"; demo weather explicitly "demo / not live data".
+- Practical, encouraging, locally knowledgeable — Travel Assistant answers only from the destination database.
 
 ## Visual design & UX direction
 
-- All pages built, type-check and production build pass; homepage design preserved unchanged (glassmorphism/claymorphism identity is a hard constraint). Pages: Home (Himalayan hero + glass search panel, 9 sections), Explore (26 destinations, search, district filter, 10 experience filters, hidden-gems toggle, favourite hearts, clickable cards → detail pages), Destination pages (overview, getting-there, seasonal guide, attractions, stays, food, expenses, nearby, OpenStreetMap embed, live weather via Open-Meteo), AI Trip Planner, Route Planner, Budget Calculator, My Trips, floating Travel Assistant chat.
-- Route Planner: Leaflet map, numbered pins, up to 6 stops, OSRM real road routing with honest distance-estimate fallback, sample fuel cost.
-- Trip Planner result includes a "suggested visiting sequence" strip (start point → numbered stops) so the plan reads as a driving order.
-- Weather: live Open-Meteo with a clearly-labelled demo panel fallback (typical conditions, "not live data" marking, retry button).
+- Design language: cinematic travel photography + glassmorphism/claymorphism + elegant typography + subtle 3D and immersive scrolling. Homepage glass/clay identity is a hard constraint — never redesign it from scratch.
+- Built pages: Home (hero + glass search, 9 sections), Explore (26 destinations, search, district filter, 10 experience filters, hidden-gems toggle, favourites, detail pages), Destination pages (overview, getting-there, seasons, attractions, stays, food, expenses, nearby, OSM embed, weather), AI Trip Planner, Route Planner, Budget Calculator, My Trips, floating Travel Assistant.
+- **Homepage hero (latest)**: full-screen cinematic background video (royalty-free Pexels aerial of misty Himalayas), autoplay/muted/looped, object-fit cover, responsive; dark gradient overlay preserves readability; previous static hero photo retained as poster/fallback; video streams (4K rendition available), playback safeguard on pause.
+- Route Planner: Leaflet map, numbered pins, up to 6 stops, OSRM road routing with honest distance fallback.
+- Trip Planner: results include "suggested visiting sequence" strip; itineraries visualised day-by-day.
+- Weather: live Open-Meteo with clearly-labelled demo fallback panel + retry.
 - Budget Calculator: 8 editable categories, 3 travel styles, live per-person/per-day totals.
-- My Trips: expandable/downloadable/deletable saved itineraries + favourites, persisted in localStorage.
-- Watch for: icon import correctness (lucide-react), React hook ordering, non-existent Tailwind size classes — recurring bug patterns fixed during the build.
+- My Trips: expandable/downloadable/deletable saved itineraries + favourites, localStorage.
+- Recurring bug patterns to watch: lucide-react icon imports, React hook ordering, non-existent Tailwind size classes.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React (JSX), Tailwind CSS, lucide-react icons only; `@/` path alias for imports (per `.bolt/prompt`).
-- Maps/routing: Leaflet + OpenStreetMap tiles + OSRM; weather: Open-Meteo. No API keys required so far.
-- Rules engine for itinerary generation instead of a real AI backend — deliberate honesty choice.
-- All costs are labelled sample estimates; no invented verified prices, hours, or schedules.
-- Homepage visual identity must not be redesigned; improvements happen in-place on the existing codebase.
+- Enhancement-first: never rebuild from scratch; preserve existing routes, data, forms, APIs, components.
+- Stack: Vite + React (JSX), Tailwind, lucide-react only; `@/` path alias (per `.bolt/prompt`).
+- Maps/routing: Leaflet + OSM + OSRM; weather: Open-Meteo. No API keys so far. No heavy 3D libraries — prefer Leaflet/OSM over fake 3D geography.
+- Hero video sourced royalty-free from Pexels; 4K-only rendition streams acceptably; poster image fallback for load failure/perf.
+- Rules engine instead of real AI backend — deliberate honesty choice; all costs labelled sample estimates.
+- No fake live data or invented route information.
 
 ## Open questions & assumptions
 
-- No user accounts/backend — all persistence is browser storage; multi-device sync is unaddressed.
-- Destination database (26 destinations, 12 hidden gems) is hardcoded; update cadence and data sourcing for weather/costs are unclear.
-- Whether the user wants real AI integration, maps/geocoding upgrades, or mobile app targets later is unknown.
+- No backend/accounts — localStorage persistence only; multi-device sync unaddressed.
+- Destination database (26 destinations, 12 hidden gems) hardcoded; data sourcing/update cadence unclear.
+- Hidden-gems editorial content (Dawaipani, Takdah, Bindu, Raimatang, Jhalong, Todey Tangta, Paren, Ahaldara, etc.) needs stories/photos sourcing.
+- Whether user wants real AI integration, weather-reactive theming rollout, travel personality quiz, or interactive district map as next steps is unknown.

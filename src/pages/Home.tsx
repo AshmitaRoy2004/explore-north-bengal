@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, CalendarRange, Compass, Mail, MapPin, Phone, Route, Search, Sparkles, Wallet } from 'lucide-react';
 import { DESTINATIONS } from '../data/destinations';
@@ -7,6 +7,9 @@ import { Reveal } from '../components/Navbar';
 
 const HERO =
   'https://images.pexels.com/photos/6741747/pexels-photo-6741747.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
+
+const HERO_VIDEO =
+  'https://videos.pexels.com/video-files/30152886/12929644_3840_2160_30fps.mp4';
 
 const EXPERIENCES = [
   { tag: 'Mountains', label: 'Mountains & Ridges', emoji: '🏔️' },
@@ -44,6 +47,25 @@ export function Home() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [start, setStart] = useState('');
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoReady, setVideoReady] = useState(false);
+
+  // Muted autoplay can be blocked until the tab gains focus on some browsers.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const tryPlay = () => v.play().catch(() => {});
+    tryPlay();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') tryPlay();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', tryPlay);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', tryPlay);
+    };
+  }, []);
 
   const goExplore = () => {
     navigate('/explore', { state: { query } });
@@ -64,7 +86,21 @@ export function Home() {
     <div>
       {/* HERO */}
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <img src={HERO} alt="North Bengal mountains" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={HERO} alt="North Bengal mountains" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${videoReady ? 'opacity-0' : 'opacity-100'}`} />
+        <video
+          ref={videoRef}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
+          src={HERO_VIDEO}
+          poster={HERO}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlaying={() => setVideoReady(true)}
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-forest-800/90" />
 
         <div className="section-pad relative w-full pt-28 pb-20">
