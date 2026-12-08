@@ -244,76 +244,48 @@ export function Planner() {
               </p>
             </div>
 
-            {/* Immersive day-by-day timeline */}
-            <div className="relative space-y-8 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:hidden before:w-0.5 before:bg-gradient-to-b before:from-forest-600 before:via-sage-400 before:to-forest-600 sm:before:block">
-              {plan.itinerary.map((day, idx) => {
-                const stop = DESTINATIONS.find((d) => d.name === day.base);
-                return (
-                  <div key={day.day} className="relative">
-                    {/* Timeline node */}
-                    <span className="absolute -left-0 top-6 z-10 hidden h-10 w-10 place-items-center rounded-full bg-forest-600 font-display text-sm font-bold text-white shadow-clay ring-4 ring-cream sm:grid">
-                      {day.day}
-                    </span>
-                    <div className="clay ml-0 overflow-hidden sm:ml-16">
-                      <div className="flex flex-wrap items-center justify-between gap-3 bg-forest-600/95 px-6 py-4 text-white">
-                        <div>
-                          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sage-300">Day {day.day}</p>
-                          <h3 className="font-display text-xl font-bold">{day.title}</h3>
-                        </div>
-                        <div className="flex items-center gap-4 text-xs font-semibold text-white/85">
-                          <span className="flex items-center gap-1.5"><Bus className="h-4 w-4" /> ~{day.travelMinutes} min drive</span>
-                          <span className="flex items-center gap-1.5"><Wallet className="h-4 w-4" /> ₹{day.dailyCost.toLocaleString('en-IN')}/person</span>
-                        </div>
-                      </div>
-
-                      <div className="grid gap-5 p-6 sm:grid-cols-[200px_1fr]">
-                        {/* Destination image */}
-                        {stop && (
-                          <Link to={`/destination/${stop.id}`} className="group relative block h-40 overflow-hidden rounded-3xl sm:h-full sm:min-h-44">
-                            <img
-                              src={stop.image}
-                              alt={stop.name}
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent" />
-                            <span className="absolute bottom-3 left-3 right-3 truncate font-display text-sm font-bold text-white">{stop.name}</span>
-                          </Link>
-                        )}
-
-                        <div>
-                          <div className="grid gap-4 sm:grid-cols-3">
-                            {(['morning', 'afternoon', 'evening'] as const).map((slot) => (
-                              <div key={slot}>
-                                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-mountain-500">
-                                  {slot === 'morning' ? <Sun className="h-3.5 w-3.5" /> : slot === 'afternoon' ? <Sparkles className="h-3.5 w-3.5" /> : <Utensils className="h-3.5 w-3.5" />}
-                                  {slot}
-                                </p>
-                                {editDay === idx ? (
-                                  <textarea
-                                    value={day[slot]}
-                                    onChange={(e) => updateDay(idx, slot, e.target.value)}
-                                    className="input mt-1.5 min-h-24 text-sm"
-                                  />
-                                ) : (
-                                  <p className="mt-1.5 text-sm leading-relaxed text-charcoal/75">{day[slot]}</p>
-                                )}
-                              </div>
-                            ))}
-                          </div>
-                          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-forest-50 pt-4 text-sm text-charcoal/70">
-                            <span className="flex items-center gap-1.5"><BedDouble className="h-4 w-4 text-forest-600" /> Stay: {day.stay}</span>
-                            <span className="flex items-center gap-1.5"><Utensils className="h-4 w-4 text-forest-600" /> {day.food}</span>
-                            <button onClick={() => setEditDay(editDay === idx ? null : idx)} className="btn-ghost !text-xs">
-                              {editDay === idx ? 'Done editing' : 'Edit day'}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
+            {/* Day cards */}
+            <div className="space-y-5">
+              {plan.itinerary.map((day, idx) => (
+                <div key={day.day} className="clay overflow-hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-3 bg-forest-600/95 px-6 py-4 text-white">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-sage-300">Day {day.day}</p>
+                      <h3 className="font-display text-xl font-bold">{day.title}</h3>
+                    </div>
+                    <div className="flex items-center gap-4 text-xs font-semibold text-white/85">
+                      <span className="flex items-center gap-1.5"><Bus className="h-4 w-4" /> ~{day.travelMinutes} min drive</span>
+                      <span className="flex items-center gap-1.5"><Wallet className="h-4 w-4" /> ₹{day.dailyCost.toLocaleString('en-IN')}/person</span>
                     </div>
                   </div>
-                );
-              })}
+                  <div className="grid gap-4 p-6 sm:grid-cols-3">
+                    {(['morning', 'afternoon', 'evening'] as const).map((slot) => (
+                      <div key={slot}>
+                        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-mountain-500">
+                          {slot === 'morning' ? <Sun className="h-3.5 w-3.5" /> : slot === 'afternoon' ? <Sparkles className="h-3.5 w-3.5" /> : <Utensils className="h-3.5 w-3.5" />}
+                          {slot}
+                        </p>
+                        {editDay === idx ? (
+                          <textarea
+                            value={day[slot]}
+                            onChange={(e) => updateDay(idx, slot, e.target.value)}
+                            className="input mt-1.5 min-h-24 text-sm"
+                          />
+                        ) : (
+                          <p className="mt-1.5 text-sm leading-relaxed text-charcoal/75">{day[slot]}</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-forest-50 px-6 py-4 text-sm text-charcoal/70">
+                    <span className="flex items-center gap-1.5"><BedDouble className="h-4 w-4 text-forest-600" /> Stay: {day.stay}</span>
+                    <span className="flex items-center gap-1.5"><Utensils className="h-4 w-4 text-forest-600" /> {day.food}</span>
+                    <button onClick={() => setEditDay(editDay === idx ? null : idx)} className="btn-ghost !text-xs">
+                      {editDay === idx ? 'Done editing' : 'Edit day'}
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">

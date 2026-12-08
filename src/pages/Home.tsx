@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, CalendarRange, Compass, Mail, MapPin, Phone, Route, Search, Sparkles, Wallet } from 'lucide-react';
 import { DESTINATIONS } from '../data/destinations';
 import { DestinationCard } from '../components/DestinationCard';
-import { HiddenGems } from '../components/HiddenGems';
 import { Reveal } from '../components/Navbar';
 
 const HERO =
@@ -169,12 +168,9 @@ export function Home() {
                   <Compass className="h-4 w-4" /> Explore
                 </button>
               </div>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-end">
                 <Link to="/planner" state={{ start }} className="btn-secondary !py-2.5 text-sm">
                   <CalendarRange className="h-4 w-4" /> Plan My Trip
-                </Link>
-                <Link to="/quiz" className="btn-secondary !py-2.5 text-sm">
-                  <Sparkles className="h-4 w-4" /> Take the travel quiz
                 </Link>
               </div>
             </div>
@@ -202,7 +198,29 @@ export function Home() {
 
       {/* HIDDEN GEMS */}
       <section className="bg-forest-600/95 py-16">
-        <HiddenGems />
+        <div className="section-pad">
+          <Reveal>
+            <div className="mb-10 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-sage-300">Off the tourist map</p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">Hidden Gems of North Bengal</h2>
+              <p className="mt-3 text-white/75">Twelve quiet villages and valleys our team keeps returning to — most have fewer than ten rooms to book.</p>
+            </div>
+          </Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {hidden.slice(0, 6).map((d, i) => (
+              <Reveal key={d.id} delay={i * 60}>
+                <DestinationCard d={d} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <div className="mt-10 text-center">
+              <Link to="/explore" state={{ offbeatOnly: true }} className="btn-secondary">
+                View all 12 hidden gems <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* DISTRICTS */}
